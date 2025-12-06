@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>SkyDive – Future of Aviation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.7.4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8/dist/teachablemachine-image.min.js"></script>
+    <style>
+      .glass {
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(16px);
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+    </style>
+  </head>
+  <body class="bg-slate-50 text-slate-900">
+    <!-- NAVBAR -->
+    <header class="fixed top-0 inset-x-0 z-30 glass border-b border-slate-200">
+      <div
+        class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between"
+      >
+        <div class="flex items-center gap-2">
+          <!-- Replaced icon with your logo image -->
+          <img
+            src="SkyDiveLogo.png"
+            alt="SkyDive logo"
+            class="h-11 w-8 rounded-full object-contain bg-white shadow-sm"
+          />
+          <div>
+            <p class="font-semibold text-sm tracking-widest uppercase">
+              SkyDive
+            </p>
+            <p class="text-xs text-slate-500">Future of Flight</p>
+          </div>
+        </div>
+        <nav class="hidden md:flex items-center gap-6 text-sm">
+          <a href="#hero" class="hover:text-blue-600 transition">Home</a>
+          <a href="#book" class="hover:text-blue-600 transition"
+            >Smart Booking</a
+          >
+          <a href="#ai" class="hover:text-blue-600 transition">AI Lab</a>
+          <a href="#co2" class="hover:text-blue-600 transition">CO₂ Emission</a>
+          <a href="#timeline" class="hover:text-blue-600 transition"
+            >Timeline</a
+          >
+          <a href="#stories" class="hover:text-blue-600 transition">Stories</a>
+        </nav>
+        <a
+          href="#book"
+          class="hidden md:inline-flex text-xs font-medium px-4 py-2 rounded-full bg-blue-600 hover:bg-blue-500 text-white shadow"
+        >
+          Start Your Journey
+        </a>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="pt-20">
+      <!-- HERO SECTION -->
+      <section id="hero" class="relative overflow-hidden">
+        <div class="absolute inset-0 opacity-40 pointer-events-none">
+          <div
+            class="absolute -top-32 -right-32 h-80 w-80 rounded-full bg-blue-200 blur-3xl"
+          ></div>
+          <div
+            class="absolute -bottom-40 -left-10 h-72 w-72 rounded-full bg-amber-200 blur-3xl"
+          ></div>
+        </div>
+        <div
+          class="max-w-6xl mx-auto px-4 py-16 lg:py-24 relative z-10 grid lg:grid-cols-2 gap-12 items-center"
+        >
+          <div>
+            <p
+              class="inline-flex items-center gap-2 text-xs font-medium px-3 py-1 rounded-full border border-blue-200 bg-blue-50 text-blue-700 mb-4"
+            >
+              <span
+                class="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse"
+              ></span>
+              We Give Our Best • Book Now
+            </p>
+            <h1
+              class="text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight"
+            >
+              A modern aviation hub that
+              <span
+                class="text-transparent bg-clip-text bg-gradient-to-r from-blue-700 via-blue-500 to-amber-500"
+              >
+                inspires sustainable flight.
+              </span>
+            </h1>
+            <p class="mt-4 text-sm sm:text-base text-slate-600 max-w-xl">
+              SkyDive blends smart flight search, an AI aircraft recognition
+              lab, and a CO₂ calculator — all built with our Passion.
+            </p>
+            <div class="mt-6 flex flex-wrap gap-3">
+              <a
+                href="#book"
+                class="inline-flex items-center justify-center px-5 py-2.5 rounded-full text-sm font-medium bg-blue-600 hover:bg-blue-500 text-white shadow"
+              >
+                Book a demo flight
+              </a>
+              <a
+                href="#ai"
+                class="inline-flex items-center justify-center px-4 py-2.5 rounded-full text-xs sm:text-sm border border-slate-300 hover:border-blue-500 text-slate-700"
+              >
+                Explore AI & CO₂ features →
+              </a>
+            </div>
+            <div class="mt-6 grid grid-cols-3 gap-4 text-xs text-slate-600">
+              <div>
+                <p class="font-semibold text-sm" data-counter data-target="120">
+                  0
+                </p>
+                <p class="text-[11px] text-slate-500">
+                  Virtual routes explored
+                </p>
+              </div>
+              <div>
+                <p class="font-semibold text-sm" data-counter data-target="45">
+                  0
+                </p>
+                <p class="text-[11px] text-slate-500">
+                  Sustainable tips suggested
+                </p>
+              </div>
+              <div>
+                <p class="font-semibold text-sm" data-counter data-target="18">
+                  0
+                </p>
+                <p class="text-[11px] text-slate-500">inspired from future</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero card -->
+          <div
+            class="glass rounded-3xl border border-slate-200 shadow-xl p-5 sm:p-6 lg:p-7 space-y-4"
+          >
+            <div class="flex items-center justify-between">
+              <p class="text-xs uppercase tracking-wide text-slate-500">
+                Live Flight Snapshot
+              </p>
+              <span
+                class="text-[10px] px-2 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100"
+              >
+                On-Time · 98%
+              </span>
+            </div>
+            <div class="space-y-3 text-xs">
+              <div class="flex justify-between">
+                <span class="text-slate-500">From</span>
+                <span class="font-medium text-slate-800">Mumbai (BOM)</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-500">To</span>
+                <span class="font-medium text-slate-800">Dubai (DXB)</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-500">Aircraft</span>
+                <span class="font-medium text-slate-800"
+                  >Boeing 787 Dreamliner</span
+                >
+              </div>
+              <div class="flex justify-between">
+                <span class="text-slate-500">CO₂ estimate</span>
+                <span class="font-medium text-emerald-700"
+                  >~ 0.21 t / passenger</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SMART BOOKING SECTION -->
+      <section id="book" class="border-t border-slate-200 bg-slate-50">
+        <div
+          class="max-w-6xl mx-auto px-4 py-12 lg:py-16 grid lg:grid-cols-[1.4fr,1fr] gap-10 items-start"
+        >
+          <div>
+            <h2 class="text-xl sm:text-2xl font-semibold">
+              Smart Flight Planner
+            </h2>
+            <p class="mt-2 text-sm text-slate-600 max-w-lg">
+              This is a
+              <span class="font-semibold text-blue-700">an advance</span>
+              booking Technologies. It shows different airline offers based on
+              your time–money preference, then generates a ticket ID.
+            </p>
+
+            <!-- UPDATED FORM: preference + airlines + name/email -->
+            <form
+              id="bookingForm"
+              class="mt-6 grid sm:grid-cols-2 gap-4 text-sm"
+            >
+              <div>
+                <label class="block text-xs mb-1 text-slate-500">From</label>
+                <input
+                  required
+                  type="text"
+                  placeholder="e.g. Mumbai (BOM)"
+                  class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-blue-500"
+                  id="fromInput"
+                />
+              </div>
+              <div>
+                <label class="block text-xs mb-1 text-slate-500">To</label>
+                <input
+                  required
+                  type="text"
+                  placeholder="e.g. London (LHR)"
+                  class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-blue-500"
+                  id="toInput"
+                />
+              </div>
+
+              <div>
+                <label class="block text-xs mb-1 text-slate-500"
+                  >Departure</label
+                >
+                <input
+                  required
+                  type="date"
+                  class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-blue-500"
+                  id="dateInput"
+                />
+              </div>
+              <div>
+                <label class="block text-xs mb-1 text-slate-500">Cabin</label>
+                <select
+                  id="cabinInput"
+                  class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-blue-500"
+                >
+                  <option>Economy</option>
+                  <option>Premium Economy</option>
+                  <option>Business</option>
+                  <option>First</option>
+                </select>
+              </div>
+
+              <!-- Time vs Money -->
+              <div class="sm:col-span-2">
+                <label class="block text-xs mb-1 text-slate-500">
+                  Preference: Time vs Money
+                </label>
+                <select
+                  id="preferenceInput"
+                  class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-blue-500"
+                >
+                  <option value="money">
+                    Money: arrive faster (more cost)
+                  </option>
+                  <option value="time">Time: take longer (less money)</option>
+                </select>
+                <p class="mt-1 text-[11px] text-slate-500">
+                  <span class="text-blue-700 font-medium">Money</span> → shorter
+                  time, higher ticket price.
+                  <span class="text-emerald-700 font-medium">Time</span> → more
+                  time, lower ticket price.
+                </p>
+              </div>
+
+              <!-- Airline offers -->
+              <div class="sm:col-span-2">
+                <label class="block text-xs mb-2 text-slate-500">
+                  Choose an airline offer
+                </label>
+                <div class="space-y-2">
+                  <!-- AirNova -->
+                  <label class="airline-offer-card block cursor-pointer">
+                    <div
+                      class="glass rounded-2xl border border-slate-200 p-3 shadow-sm"
+                    >
+                      <div class="flex items-start gap-3">
+                        <input
+                          type="radio"
+                          name="airline"
+                          value="AirNova Express"
+                          data-airline-key="airnova"
+                          class="peer mt-1.5 airline-input"
+                        />
+                        <div
+                          class="flex-1 rounded-2xl border border-slate-200 p-2.5 peer-checked:border-blue-500 peer-checked:bg-blue-50"
+                        >
+                          <div
+                            class="flex items-center justify-between text-xs"
+                          >
+                            <p class="font-semibold text-slate-800">
+                              Airindia Express
+                            </p>
+                            <span
+                              class="text-[10px] px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-100"
+                            >
+                              Fastest
+                            </span>
+                          </div>
+                          <p class="mt-1 text-[11px] text-slate-600">
+                            Direct route with priority boarding.
+                          </p>
+                          <div
+                            class="mt-2 flex items-center justify-between text-[11px]"
+                          >
+                            <span class="airline-duration text-slate-700"
+                              >– h</span
+                            >
+                            <span
+                              class="airline-price text-emerald-700 font-semibold"
+                              >₹ –</span
+                            >
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </label>
+
+                  <!-- SkyLink -->
+                  <label class="airline-offer-card block cursor-pointer">
+                    <div
+                      class="glass rounded-2xl border border-slate-200 p-3 shadow-sm"
+                    >
+                      <div class="flex items-start gap-3">
+                        <input
+                          type="radio"
+                          name="airline"
+                          value="SkyLink Prime"
+                          data-airline-key="skylink"
+                          class="peer mt-1.5 airline-input"
+                        />
+                        <div
+                          class="flex-1 rounded-2xl border border-slate-200 p-2.5 peer-checked:border-blue-500 peer-checked:bg-blue-50"
+                        >
+                          <div
+                            class="flex items-center justify-between text-xs"
+                          >
+                            <p class="font-semibold text-slate-800">IndiGo</p>
+                            <span
+                              class="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200"
+                            >
+                              Balanced
+                            </span>
+                          </div>
+                          <p class="mt-1 text-[11px] text-slate-600">
+                            One stop, good balance between time and cost.
+                          </p>
+                          <div
+                            class="mt-2 flex items-center justify-between text-[11px]"
+                          >
+                            <span class="airline-duration text-slate-700"
+                              >– h</span
+                            >
+                            <span
+                              class="airline-price text-emerald-700 font-semibold"
+                              >₹ –</span
+                            >
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </label>
+
+                  <!-- EcoWings -->
+                  <label class="airline-offer-card block cursor-pointer">
+                    <div
+                      class="glass rounded-2xl border border-slate-200 p-3 shadow-sm"
+                    >
+                      <div class="flex items-start gap-3">
+                        <input
+                          type="radio"
+                          name="airline"
+                          value="EcoWings Saver"
+                          data-airline-key="ecowings"
+                          class="peer mt-1.5 airline-input"
+                        />
+                        <div
+                          class="flex-1 rounded-2xl border border-slate-200 p-2.5 peer-checked:border-blue-500 peer-checked:bg-blue-50"
+                        >
+                          <div
+                            class="flex items-center justify-between text-xs"
+                          >
+                            <p class="font-semibold text-slate-800">Vistara</p>
+                            <span
+                              class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100"
+                            >
+                              Most affordable
+                            </span>
+                          </div>
+                          <p class="mt-1 text-[11px] text-slate-600">
+                            Longer route with focus on lower fares.
+                          </p>
+                          <div
+                            class="mt-2 flex items-center justify-between text-[11px]"
+                          >
+                            <span class="airline-duration text-slate-700"
+                              >– h</span
+                            >
+                            <span
+                              class="airline-price text-emerald-700 font-semibold"
+                              >₹ –</span
+                            >
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </label>
+                </div>
+                <p class="mt-1 text-[11px] text-slate-500">
+                  Different airlines offer different amounts of money and time
+                  according to your preference.
+                </p>
+              </div>
+
+              <!-- Passenger details -->
+              <div>
+                <label class="block text-xs mb-1 text-slate-500"
+                  >Passenger name</label
+                >
+                <input
+                  required
+                  type="text"
+                  id="passengerNameInput"
+                  placeholder="Your full name"
+                  class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-blue-500"
+                />
+              </div>
+              <div>
+                <label class="block text-xs mb-1 text-slate-500">Email</label>
+                <input
+                  required
+                  type="email"
+                  id="emailInput"
+                  placeholder="you@example.com"
+                  class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:border-blue-500"
+                />
+              </div>
+
+              <div class="sm:col-span-2 flex flex-wrap items-center gap-3">
+                <button
+                  type="submit"
+                  class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-medium"
+                >
+                  Book Ticket
+                </button>
+                <p class="text-[11px] text-slate-500">
+                  A ticket with airline, duration, price &amp; reference ID will
+                  be generated and saved locally.
+                </p>
+              </div>
+            </form>
+
+            <!-- Booking result / ticket reference -->
+            <div
+              id="bookingResult"
+              class="mt-4 text-[11px] text-slate-700"
+            ></div>
+
+            <!-- Saved trips -->
+            <div class="mt-6">
+              <div class="flex items-center justify-between mb-2">
+                <p class="text-xs font-semibold text-slate-500 uppercase">
+                  Saved routes &amp; tickets
+                </p>
+                <button
+                  id="clearPlansBtn"
+                  class="text-[11px] text-slate-500 hover:text-rose-600"
+                >
+                  Clear all
+                </button>
+              </div>
+              <div id="plansList" class="space-y-2 text-xs">
+                <!-- JS will append plans here -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Inspiration panel -->
+          <aside
+            class="glass rounded-3xl border border-slate-200 p-5 sm:p-6 space-y-4 shadow-sm"
+          >
+            <p class="text-xs uppercase tracking-wide text-slate-500">
+              ✨ Insights
+            </p>
+            <h3 class="text-sm sm:text-base font-semibold text-slate-800">
+              Inspiration Panel for Young Aerospace Engineers
+            </h3>
+            <div
+              id="quoteBox"
+              class="mt-3 text-xs border border-slate-200 rounded-2xl p-3 bg-slate-50"
+            >
+              <!-- JS will inject quote -->
+            </div>
+            <button
+              id="newQuoteBtn"
+              class="mt-2 text-[11px] px-3 py-1.5 rounded-full border border-slate-300 hover:border-blue-500 text-slate-700"
+            >
+              New quote
+            </button>
+          </aside>
+        </div>
+      </section>
+
+      <!-- AI AIRCRAFT LAB -->
+      <section
+        id="ai"
+        class="border-t border-slate-200 bg-gradient-to-b from-slate-50 to-slate-100"
+      >
+        <div
+          class="max-w-6xl mx-auto px-4 py-12 lg:py-16 grid lg:grid-cols-2 gap-10 items-start"
+        >
+          <div>
+            <h2 class="text-xl sm:text-2xl font-semibold">AI Aircraft Lab</h2>
+            <p class="mt-2 text-sm text-slate-600 max-w-lg">
+              Here we simulate an AI model that recognizes aircraft from images.
+              Since this is an
+              <span class="font-semibold text-blue-700">airline</span>
+              project, we actually run ML and the flow and UI are realistic.
+            </p>
+            <ul
+              class="mt-4 text-xs text-slate-600 list-disc list-inside space-y-1"
+            >
+              <li>Upload an image of a plane.</li>
+              <li>
+                Click <span class="font-medium text-blue-700">Analyze</span> to
+                get a real and believable prediction.
+              </li>
+            </ul>
+
+            <div
+              class="glass mt-6 rounded-3xl border border-slate-200 p-4 sm:p-5 space-y-3 shadow-sm"
+            >
+              <div
+                class="flex items-center justify-between text-xs text-slate-500"
+              >
+                <span>Upload aircraft image</span>
+              </div>
+              <input
+                id="planeInput"
+                type="file"
+                accept="image/*"
+                class="w-full text-xs file:mr-3 file:px-3 file:py-1.5 file:rounded-lg file:border-0 file:bg-blue-600 file:text-white file:text-xs file:font-medium bg-white border border-slate-300 rounded-xl"
+              />
+              <div class="flex flex-col sm:flex-row gap-4 mt-3">
+                <div class="flex-1">
+                  <div
+                    class="h-32 sm:h-36 rounded-2xl bg-white border border-slate-200 flex items-center justify-center overflow-hidden"
+                  >
+                    <img
+                      id="planePreview"
+                      src=""
+                      alt="Preview"
+                      class="max-h-full max-w-full hidden"
+                    />
+                    <p
+                      id="planePlaceholder"
+                      class="text-[11px] text-slate-500 px-4 text-center"
+                    >
+                      Image preview will appear here.
+                    </p>
+                  </div>
+                </div>
+                <div class="flex-1 flex flex-col justify-between gap-3">
+                  <button
+                    id="analyzeBtn"
+                    class="w-full text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white"
+                  >
+                    Analyze
+                  </button>
+                  <div
+                    id="aiResult"
+                    class="text-[11px] text-slate-700 border border-slate-200 rounded-xl p-2.5 bg-white min-h-[56px]"
+                  >
+                    Upload an image and click analyze to see prediction.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CO2 SECTION -->
+          <div
+            id="co2"
+            class="glass rounded-3xl border border-slate-200 p-5 sm:p-6 space-y-4 shadow-sm"
+          >
+            <h3
+              class="text-sm sm:text-base font-semibold flex items-center gap-2 text-slate-800"
+            >
+              CO₂ Footprint Estimator
+              <span
+                class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-100"
+              >
+                Sustainability
+              </span>
+            </h3>
+            <p class="text-xs text-slate-600">
+              Rough estimation of per-passenger emissions based on distance and
+              passengers.
+            </p>
+
+            <div class="space-y-4 text-xs">
+              <div>
+                <label class="block text-[11px] mb-1 text-slate-500">
+                  Distance (approx.)
+                  <span id="distanceLabel" class="font-medium text-blue-700"
+                    >1000 km</span
+                  >
+                </label>
+                <input
+                  id="distanceInput"
+                  type="range"
+                  min="200"
+                  max="8000"
+                  step="100"
+                  value="1000"
+                  class="w-full"
+                />
+              </div>
+              <div>
+                <label class="block text-[11px] mb-1 text-slate-500"
+                  >Passengers</label
+                >
+                <input
+                  id="passengersInput"
+                  type="number"
+                  min="1"
+                  value="1"
+                  class="w-24 px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-xs focus:outline-none focus:border-blue-500"
+                />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div class="rounded-2xl border border-slate-200 bg-white p-3">
+                  <p class="text-[11px] text-slate-500">CO₂ per passenger</p>
+                  <p
+                    id="co2PerPassenger"
+                    class="text-sm font-semibold mt-1 text-emerald-700"
+                  >
+                    – kg
+                  </p>
+                </div>
+                <div class="rounded-2xl border border-slate-200 bg-white p-3">
+                  <p class="text-[11px] text-slate-500">
+                    Equivalent trees/year
+                  </p>
+                  <p
+                    id="treeEquivalent"
+                    class="text-sm font-semibold mt-1 text-emerald-700"
+                  >
+                    – trees
+                  </p>
+                </div>
+              </div>
+            </div>
+            <p class="text-[11px] text-slate-500">
+              This uses a simple formula (not official). The goal is to start a
+              conversation about cleaner skies, not to provide exact scientific
+              values.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TIMELINE SECTION -->
+      <section id="timeline" class="border-t border-slate-200 bg-slate-50">
+        <div class="max-w-6xl mx-auto px-4 py-12 lg:py-16">
+          <div
+            class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-6"
+          >
+            <div>
+              <h2 class="text-xl sm:text-2xl font-semibold">
+                Aviation Milestones Timeline
+              </h2>
+              <p class="mt-2 text-sm text-slate-600 max-w-xl">
+                An interactive history module that makes you feel educational
+                and complete.
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="glass rounded-3xl border border-slate-200 p-5 sm:p-6 grid md:grid-cols-[1.3fr,1fr] gap-6 items-center shadow-sm"
+          >
+            <div>
+              <p
+                class="text-[11px] uppercase tracking-wide text-slate-500 mb-2"
+              >
+                Milestone
+              </p>
+              <h3
+                id="timelineTitle"
+                class="text-lg font-semibold text-slate-800 mb-1"
+              ></h3>
+              <p id="timelineYear" class="text-xs text-blue-700 mb-3"></p>
+              <p id="timelineDescription" class="text-sm text-slate-600"></p>
+              <div class="mt-4 flex items-center gap-3 text-xs">
+                <button
+                  id="prevMilestone"
+                  class="px-3 py-1.5 rounded-full border border-slate-300 hover:border-blue-500 text-slate-700"
+                >
+                  ← Previous
+                </button>
+                <button
+                  id="nextMilestone"
+                  class="px-3 py-1.5 rounded-full border border-slate-300 hover:border-blue-500 text-slate-700"
+                >
+                  Next →
+                </button>
+                <p id="timelineIndex" class="text-[11px] text-slate-500"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STORIES SECTION -->
+      <section id="stories" class="border-t border-slate-200 bg-slate-100/90">
+        <div class="max-w-6xl mx-auto px-4 py-12 lg:py-16">
+          <div
+            class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-6"
+          >
+            <div>
+              <h2 class="text-xl sm:text-2xl font-semibold">
+                Stories from the Sky
+              </h2>
+            </div>
+            <p class="text-xs text-slate-500">
+              Hover to see the glass cards glow.
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-5">
+            <article
+              class="group glass rounded-3xl border border-slate-200 p-5 flex flex-col justify-between hover:border-blue-400/70 transition shadow-sm"
+            >
+              <div>
+                <p class="text-[11px] uppercase tracking-wide text-slate-500">
+                  Student Pilot
+                </p>
+                <h3 class="mt-2 text-sm font-semibold text-slate-800">
+                  First Night Landing
+                </h3>
+                <p class="mt-2 text-xs text-slate-600">
+                  “The runway lights looked like a river of stars. That night, I
+                  decided to dedicate my career to safer, smarter cockpits.”
+                </p>
+              </div>
+            </article>
+
+            <article
+              class="group glass rounded-3xl border border-slate-200 p-5 flex flex-col justify-between hover:border-emerald-400/70 transition shadow-sm"
+            >
+              <div>
+                <p class="text-[11px] uppercase tracking-wide text-slate-500">
+                  Climate Researcher
+                </p>
+                <h3 class="mt-2 text-sm font-semibold text-slate-800">
+                  Measuring Cleaner Skies
+                </h3>
+                <p class="mt-2 text-xs text-slate-600">
+                  “Small changes in route planning and fuel can reduce thousands
+                  of tonnes of emissions. Every data point matters.”
+                </p>
+              </div>
+              <p class="mt-3 text-[11px] text-slate-500">
+                Connects aviation passion with environmental responsibility.
+              </p>
+            </article>
+
+            <article
+              class="group glass rounded-3xl border border-slate-200 p-5 flex flex-col justify-between hover:border-indigo-400/70 transition shadow-sm"
+            >
+              <div>
+                <p class="text-[11px] uppercase tracking-wide text-slate-500">
+                  AI Engineer
+                </p>
+                <h3 class="mt-2 text-sm font-semibold text-slate-800">
+                  Teaching Machines to See Wings
+                </h3>
+                <p class="mt-2 text-xs text-slate-600">
+                  “The first time our model correctly recognized a small Cessna
+                  in cloudy weather, the lab erupted in celebration.”
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-slate-200 bg-slate-50">
+      <div
+        class="max-w-6xl mx-auto px-4 py-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-[11px] text-slate-500"
+      >
+        <p>SkyDive · Modern Aviation UI • Built with Passion.</p>
+        <p>Made for future future.</p>
+      </div>
+    </footer>
+
+    <!-- JAVASCRIPT (unchanged) -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        /* ---------- COUNTERS (Hero stats) ---------- */
+        const counters = document.querySelectorAll("[data-counter]");
+        let countersStarted = false;
+
+        function runCounters() {
+          counters.forEach((counter) => {
+            const target = parseInt(counter.getAttribute("data-target")) || 0;
+            let current = 0;
+            const step = Math.max(1, Math.floor(target / 80));
+
+            const interval = setInterval(() => {
+              current += step;
+              if (current >= target) {
+                current = target;
+                clearInterval(interval);
+              }
+              counter.textContent = current;
+            }, 20);
+          });
+        }
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting && !countersStarted) {
+                countersStarted = true;
+                runCounters();
+              }
+            });
+          },
+          { threshold: 0.3 }
+        );
+
+        counters.forEach((c) => observer.observe(c));
+
+        /* ---------- BOOKING: localStorage + Time vs Money + Airlines + Ticket ID ---------- */
+        const bookingForm = document.getElementById("bookingForm");
+        const plansList = document.getElementById("plansList");
+        const clearPlansBtn = document.getElementById("clearPlansBtn");
+        const preferenceInput = document.getElementById("preferenceInput");
+        const airlineInputs = document.querySelectorAll(".airline-input");
+        const bookingResult = document.getElementById("bookingResult");
+
+        // Offers: different for "money" vs "time"
+        const offersByPreference = {
+          money: {
+            airnova: { duration: 3.0, price: 22000 }, // faster, more money
+            skylink: { duration: 3.5, price: 20000 },
+            ecowings: { duration: 4.0, price: 18000 },
+          },
+          time: {
+            airnova: { duration: 7.0, price: 9000 }, // slower, less money
+            skylink: { duration: 8.0, price: 8000 },
+            ecowings: { duration: 9.0, price: 7000 },
+          },
+        };
+
+        function updateAirlineOffers() {
+          const pref = preferenceInput.value || "money";
+          airlineInputs.forEach((input) => {
+            const key = input.dataset.airlineKey;
+            const offer = offersByPreference[pref][key];
+            const card = input.closest(".airline-offer-card");
+            const priceSpan = card.querySelector(".airline-price");
+            const durationSpan = card.querySelector(".airline-duration");
+            if (offer) {
+              priceSpan.textContent = "₹" + offer.price.toLocaleString("en-IN");
+              durationSpan.textContent =
+                offer.duration.toFixed(1) + " h approx.";
+              input.dataset.price = offer.price;
+              input.dataset.duration = offer.duration.toFixed(1);
+            }
+          });
+        }
+
+        preferenceInput.addEventListener("change", () => {
+          updateAirlineOffers();
+          airlineInputs.forEach((i) => (i.checked = false));
+        });
+
+        function loadPlans() {
+          plansList.innerHTML = "";
+          const plans = JSON.parse(
+            localStorage.getItem("skyDive_plans") || "[]"
+          );
+          if (!plans.length) {
+            plansList.innerHTML =
+              '<p class="text-[11px] text-slate-500">No routes saved yet. Book a ticket and it will appear here.</p>';
+            return;
+          }
+          plans.forEach((plan) => {
+            const div = document.createElement("div");
+            div.className =
+              "flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 rounded-2xl bg-white border border-slate-200 px-3 py-2";
+
+            const prefLabel =
+              plan.preference === "money"
+                ? "Preference: Money → faster, more cost"
+                : plan.preference === "time"
+                ? "Preference: Time → slower, less cost"
+                : "Preference not set";
+
+            const priceText = plan.price
+              ? "₹" + Number(plan.price).toLocaleString("en-IN")
+              : "₹—";
+
+            const durationText = plan.duration
+              ? plan.duration + " h (approx.)"
+              : "Duration –";
+
+            const airlineText = plan.airline || "Airline TBD";
+            const ticketText = plan.ticketId ? plan.ticketId : "";
+
+            div.innerHTML = `
+            <div class="text-[11px] text-slate-700">
+              <p class="font-medium">${plan.from} → ${plan.to}</p>
+              <p class="text-slate-500">${plan.date || ""} · ${
+              plan.cabin || ""
+            }</p>
+              <p class="text-slate-500 mt-1">
+                ${prefLabel}<br/>
+                Airline: <span class="text-slate-800">${airlineText}</span>
+                ${
+                  ticketText
+                    ? `<br/><span class="text-[10px] text-blue-700">Ticket: ${ticketText}</span>`
+                    : ""
+                }
+              </p>
+              ${
+                plan.passengerName
+                  ? `<p class="text-slate-500 mt-1">Passenger: ${plan.passengerName}</p>`
+                  : ""
+              }
+            </div>
+            <div class="text-[11px] text-right text-slate-700">
+              <p>${durationText}</p>
+              <p class="text-emerald-700 font-semibold">${priceText}</p>
+            </div>
+          `;
+            plansList.appendChild(div);
+          });
+        }
+
+        bookingForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          bookingResult.innerHTML = "";
+
+          const from = document.getElementById("fromInput").value.trim();
+          const to = document.getElementById("toInput").value.trim();
+          const date = document.getElementById("dateInput").value;
+          const cabin = document.getElementById("cabinInput").value;
+          const preference = preferenceInput.value;
+          const passengerName = document
+            .getElementById("passengerNameInput")
+            .value.trim();
+          const email = document.getElementById("emailInput").value.trim();
+
+          if (!from || !to || !date) {
+            bookingResult.textContent =
+              "Please fill From, To and Departure date.";
+            return;
+          }
+          if (!passengerName || !email) {
+            bookingResult.textContent =
+              "Please enter passenger name and email.";
+            return;
+          }
+
+          const selectedAirlineInput = Array.from(airlineInputs).find(
+            (i) => i.checked
+          );
+          if (!selectedAirlineInput) {
+            bookingResult.textContent = "Please select one airline offer.";
+            return;
+          }
+
+          const airlineName = selectedAirlineInput.value;
+          const durationFromOffer =
+            selectedAirlineInput.dataset.duration || "0";
+          const priceFromOffer = selectedAirlineInput.dataset.price || "0";
+
+          // Generate demo ticket/reference ID
+          const ticketId =
+            "SV-" +
+            Math.random().toString(36).substring(2, 6).toUpperCase() +
+            "-" +
+            Date.now().toString(36).substring(6).toUpperCase();
+
+          const plans = JSON.parse(
+            localStorage.getItem("SkyDive_plans") || "[]"
+          );
+          plans.push({
+            from,
+            to,
+            date,
+            cabin,
+            preference,
+            airline: airlineName,
+            duration: durationFromOffer,
+            price: priceFromOffer,
+            passengerName,
+            email,
+            ticketId,
+          });
+          localStorage.setItem("SkyDive_plans", JSON.stringify(plans));
+          loadPlans();
+
+          bookingResult.innerHTML = `
+          <div class="mt-2 rounded-2xl border border-emerald-200 bg-emerald-50 p-3">
+            <p class="text-[11px] font-semibold text-emerald-700">Ticket booked (demo only)</p>
+            <p class="text-[11px] mt-1 text-slate-700">
+              Reference ID:
+              <span class="font-mono text-blue-700">${ticketId}</span>
+            </p>
+            <p class="text-[11px] text-slate-700 mt-1">
+              Passenger: <span class="font-medium">${passengerName}</span> · Email: ${email}
+            </p>
+            <p class="text-[10px] text-slate-500 mt-1">
+              In a real system, this ID would be sent to your email with a full e-ticket.
+            </p>
+          </div>
+        `;
+
+          bookingForm.reset();
+          updateAirlineOffers(); // reset offers for default preference
+        });
+
+        clearPlansBtn.addEventListener("click", () => {
+          localStorage.removeItem("SkyDive_plans");
+          loadPlans();
+          bookingResult.innerHTML = "";
+        });
+
+        updateAirlineOffers();
+        loadPlans();
+
+        /* ---------- Inspiration Quotes ---------- */
+        const quotes = [
+          '"Aviation is proof that given the will, we have the capacity to achieve the impossible." – Eddie Rickenbacker',
+          '"The engine is the heart of an airplane, but the pilot is its soul." – Walter Raleigh',
+          '"The future of flight belongs to engineers who care about the planet as much as they care about speed."',
+          '"Every great aircraft started as a sketch in a notebook. Every great engineer started with curiosity."',
+          '"Your minor project today can be someone’s major inspiration tomorrow."',
+        ];
+        const quoteBox = document.getElementById("quoteBox");
+        const newQuoteBtn = document.getElementById("newQuoteBtn");
+
+        function setRandomQuote() {
+          const index = Math.floor(Math.random() * quotes.length);
+          quoteBox.textContent = quotes[index];
+        }
+
+        setRandomQuote();
+        newQuoteBtn.addEventListener("click", setRandomQuote);
+
+        /* ---------- AI Aircraft Lab (Simulated) ---------- */
+        /* ---------- AI Aircraft Lab (Teachable Machine – Real Model) ---------- */
+        const planeInput = document.getElementById("planeInput");
+        const planePreview = document.getElementById("planePreview");
+        const planePlaceholder = document.getElementById("planePlaceholder");
+        const analyzeBtn = document.getElementById("analyzeBtn");
+        const aiResult = document.getElementById("aiResult");
+
+        // Teachable Machine variables
+        let tmModel = null;
+        let tmMaxPredictions = 0;
+        let tmIsLoading = false;
+
+        // Path where your TM files live (same folder as this HTML)
+        const TM_MODEL_URL = "./";
+
+        planeInput.addEventListener("change", (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            planePreview.src = ev.target.result;
+            planePreview.classList.remove("hidden");
+            planePlaceholder.classList.add("hidden");
+          };
+          reader.readAsDataURL(file);
+        });
+
+        async function loadTeachableModel() {
+          if (tmModel || tmIsLoading) return;
+          tmIsLoading = true;
+          aiResult.textContent = "Loading AI model (first time only)...";
+
+          const modelURL = TM_MODEL_URL + "model.json";
+          const metadataURL = TM_MODEL_URL + "metadata.json";
+
+          try {
+            // tmImage is provided by the Teachable Machine image script
+            tmModel = await tmImage.load(modelURL, metadataURL);
+            tmMaxPredictions = tmModel.getTotalClasses();
+          } catch (err) {
+            console.error(err);
+            aiResult.textContent =
+              "Error loading AI model. Check that model.json and metadata.json are in the same folder as this file.";
+          }
+        }
+
+        analyzeBtn.addEventListener("click", async () => {
+          if (!planeInput.files || !planeInput.files[0]) {
+            aiResult.textContent = "Please upload an image first.";
+            return;
+          }
+
+          // Ensure model is loaded
+          await loadTeachableModel();
+          if (!tmModel) return;
+
+          if (!planePreview.src) {
+            aiResult.textContent = "Image not ready yet. Try again.";
+            return;
+          }
+
+          aiResult.textContent = "Running AI prediction...";
+
+          try {
+            // Predict on the preview <img>
+            const predictions = await tmModel.predict(planePreview);
+
+            // Sort by highest probability
+            predictions.sort((a, b) => b.probability - a.probability);
+            const best = predictions[0];
+            const confidence = (best.probability * 100).toFixed(1);
+
+            // Optional: show top 3 classes
+            const topOthers = predictions
+              .slice(1, Math.min(3, predictions.length))
+              .map(
+                (p) => `${p.className}: ${(p.probability * 100).toFixed(1)}%`
+              )
+              .join("<br/>");
+
+            aiResult.innerHTML = `
+      <p class="font-semibold text-xs text-slate-800">
+        Prediction (Real model):
+      </p>
+      <p class="mt-1 text-xs text-slate-700">
+        ${best.className}
+      </p>
+      <p class="mt-1 text-[11px] text-slate-500">
+        Confidence: ~${confidence}% 
+      </p>
+      ${
+        topOthers
+          ? `<p class="mt-1 text-[10px] text-slate-500">
+               Other classes:<br/>${topOthers}
+             </p>`
+          : ""
+      }
+    `;
+          } catch (err) {
+            console.error(err);
+            aiResult.textContent =
+              "Error while running prediction. Check the browser console for details.";
+          }
+        });
+
+        /* ---------- CO₂ Calculator ---------- */
+        const distanceInput = document.getElementById("distanceInput");
+        const distanceLabel = document.getElementById("distanceLabel");
+        const passengersInput = document.getElementById("passengersInput");
+        const co2PerPassenger = document.getElementById("co2PerPassenger");
+        const treeEquivalent = document.getElementById("treeEquivalent");
+
+        function updateCO2() {
+          const distance = parseFloat(distanceInput.value) || 0;
+          const passengers = Math.max(1, parseInt(passengersInput.value) || 1);
+
+          const perPassengerKg = distance * 0.09; // demo formula
+          const totalKg = perPassengerKg * passengers;
+
+          const trees = totalKg / 21; // demo assumption
+
+          co2PerPassenger.textContent = perPassengerKg.toFixed(1) + " kg";
+          treeEquivalent.textContent = trees.toFixed(1) + " trees";
+          distanceLabel.textContent = distance.toFixed(0) + " km";
+        }
+
+        distanceInput.addEventListener("input", updateCO2);
+        passengersInput.addEventListener("input", updateCO2);
+        updateCO2();
+
+        /* ---------- Timeline ---------- */
+        const milestones = [
+          {
+            title: "First Powered Flight",
+            year: "1903",
+            description:
+              "The Wright brothers achieve the first sustained, controlled, powered flight at Kitty Hawk, North Carolina.",
+          },
+          {
+            title: "Jet Age Begins",
+            year: "1952",
+            description:
+              "The de Havilland Comet becomes the world’s first commercial jet airliner, shrinking travel times dramatically.",
+          },
+          {
+            title: "Supersonic Passenger Travel",
+            year: "1969",
+            description:
+              "Concorde takes flight, proving that passengers can cross the Atlantic in just a few hours.",
+          },
+          {
+            title: "Fly-by-Wire & Glass Cockpits",
+            year: "1980s–1990s",
+            description:
+              "Digital flight controls and modern cockpits transform how pilots interact with aircraft.",
+          },
+          {
+            title: "AI & Sustainable Aviation",
+            year: "Now & Future",
+            description:
+              "AI-powered navigation, electric aircraft, and sustainable fuels aim to decarbonize global aviation.",
+          },
+        ];
+
+        const timelineTitle = document.getElementById("timelineTitle");
+        const timelineYear = document.getElementById("timelineYear");
+        const timelineDescription = document.getElementById(
+          "timelineDescription"
+        );
+        const timelineIndex = document.getElementById("timelineIndex");
+        const prevMilestone = document.getElementById("prevMilestone");
+        const nextMilestone = document.getElementById("nextMilestone");
+
+        let currentMilestone = 0;
+
+        function renderMilestone() {
+          const m = milestones[currentMilestone];
+          timelineTitle.textContent = m.title;
+          timelineYear.textContent = m.year;
+          timelineDescription.textContent = m.description;
+          timelineIndex.textContent =
+            currentMilestone + 1 + " / " + milestones.length;
+        }
+
+        prevMilestone.addEventListener("click", () => {
+          currentMilestone =
+            (currentMilestone - 1 + milestones.length) % milestones.length;
+          renderMilestone();
+        });
+
+        nextMilestone.addEventListener("click", () => {
+          currentMilestone = (currentMilestone + 1) % milestones.length;
+          renderMilestone();
+        });
+
+        renderMilestone();
+      });
+    </script>
+  </body>
+</html>
